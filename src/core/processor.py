@@ -46,9 +46,14 @@ class VideoShortsProcessor:
             center_x = self.get_face_center(frame)
             centers.append(center_x)
             
-        window_size = 20
+        # Smooth the tracking for cinematic pan/scan
+        # window_size=10 (1 second) makes it highly responsive
+        # uses a triangular kernel for smoother non-box movement transitions
+        window_size = 10
         if len(centers) > window_size:
-            smoothed_centers = np.convolve(centers, np.ones(window_size)/window_size, mode='same')
+            kernel = np.bartlett(window_size) # Triangular window
+            kernel /= kernel.sum()
+            smoothed_centers = np.convolve(centers, kernel, mode='same')
         else:
             smoothed_centers = np.array(centers)
         

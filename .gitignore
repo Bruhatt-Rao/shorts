@@ -1,0 +1,17 @@
+# Local Virtual Environment
+venv/
+.venv/
+__pycache__/
+
+# AI Models & Temp Files
+temp_audio.wav
+test_video.mp4
+output.log
+error.log
+test_log.txt
+
+# Generated Shorts
+output_shorts/
+*.mp4
+!README.md
+!requirements.txt

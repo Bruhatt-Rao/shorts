@@ -1,0 +1,10 @@
+moviepy>=2.0.0
+mediapipe
+openai-whisper
+opencv-python
+typer
+python-dotenv
+google-api-python-client
+google-auth-oauthlib
+google-auth-httplib2
+ffmpeg-python
